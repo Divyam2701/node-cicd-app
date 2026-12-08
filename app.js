@@ -1,5 +1,7 @@
 const express = require("express");
 const cors = require("cors"); // Enable CORS support
+const db = require("./db");
+const crudRouter = require("./routes/crud");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -17,11 +19,25 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok", message: "Server is running fine!" });
 });
 
+// In-memory database CRUD API
+app.use("/api", crudRouter);
+
+app.post("/admin/snapshot", (req, res) => {
+  db.saveSnapshot();
+  res.json({ saved: true });
+});
+
 // Global Error Handler
 app.use((err, req, res, next) => {
   console.error("Error:", err.stack);
-  res.status(500).json({ error: "Internal Server Error" });
+  const status = err.status || 500;
+  res.status(status).json({ error: status === 500 ? "Internal Server Error" : err.message });
 });
+
+// Boot the database
+db.loadSnapshot();
+db.seed();
+db.startAutoSave(parseInt(process.env.DB_AUTOSAVE_MS || "30000", 10));
 
 // Start Server
 app.listen(PORT, "0.0.0.0", () => {
