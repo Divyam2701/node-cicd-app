@@ -1,11 +1,13 @@
 const express = require("express");
 const cors = require("cors"); // Enable CORS support
+const { rateLimit } = require("./middleware/rateLimit");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors()); // Allow cross-origin requests
 app.use(express.json()); // Support JSON payloads
+app.use(rateLimit); // Per-IP request limit (see middleware/rateLimit.js)
 
 // Root Route
 app.get("/", (req, res) => {
