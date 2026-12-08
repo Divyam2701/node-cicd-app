@@ -1,7 +1,7 @@
 const express = require("express");
 const cors = require("cors"); // Enable CORS support
+const config = require("./config");
 const app = express();
-const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors()); // Allow cross-origin requests
@@ -24,6 +24,8 @@ app.use((err, req, res, next) => {
 });
 
 // Start Server
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`🚀 Server is running on http://0.0.0.0:${PORT}`);
+app.listen(config.port, config.host, () => {
+  console.log(
+    `🚀 Server is running on http://${config.host}:${config.port} (env=${config.nodeEnv}, logLevel=${config.logLevel})`
+  );
 });
