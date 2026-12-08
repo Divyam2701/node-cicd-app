@@ -1,11 +1,9 @@
 #!/bin/bash
-cd /home/ec2-user/node-cicd-app
+set -euo pipefail
 
-# Ensure correct permissions
-chmod -R 755 /home/ec2-user/node-cicd-app
+echo "[start] starting node-cicd-app via systemd"
+systemctl restart node-cicd-app.service
 
-# Stop any running PM2 processes
-~/.npm-global/bin/pm2 stop all
-
-# Start the application with PM2
-~/.npm-global/bin/pm2 start app.js
+# give it a moment and print status for the CodeDeploy log
+sleep 2
+systemctl --no-pager --lines=20 status node-cicd-app.service || true

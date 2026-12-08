@@ -1,7 +1,9 @@
 #!/bin/bash
-echo "Reloading application with zero downtime..."
-if ~/.npm-global/bin/pm2 list | grep -q "node-app"; then
-  ~/.npm-global/bin/pm2 restart node-app 
+set -uo pipefail
+
+echo "[stop] stopping node-cicd-app"
+if systemctl list-unit-files | grep -q '^node-cicd-app.service'; then
+  systemctl stop node-cicd-app.service || true
 else
-  echo "Application not running, skipping reload."
+  echo "systemd unit not installed yet, skipping stop."
 fi
