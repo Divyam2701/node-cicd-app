@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors"); // Enable CORS support
+const registerGracefulShutdown = require("./lib/shutdown");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -24,6 +25,11 @@ app.use((err, req, res, next) => {
 });
 
 // Start Server
-app.listen(PORT, "0.0.0.0", () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Server is running on http://0.0.0.0:${PORT}`);
+});
+
+// Finish in-flight requests before exiting on SIGTERM/SIGINT
+registerGracefulShutdown(server, {
+  timeoutMs: Number(process.env.SHUTDOWN_TIMEOUT_MS) || 10000,
 });
