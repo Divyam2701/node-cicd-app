@@ -23,7 +23,12 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Internal Server Error" });
 });
 
-// Start Server
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`🚀 Server is running on http://0.0.0.0:${PORT}`);
-});
+// Start Server only when run directly (node app.js / pm2 start app.js),
+// so tests can require the app and listen on their own port.
+if (require.main === module) {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`🚀 Server is running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+module.exports = app;
