@@ -14,7 +14,7 @@ app.get("/", (req, res) => {
 
 // Health Check Route
 app.get("/health", (req, res) => {
-  res.json({ status: "ok", message: "Server is running fine!" });
+  res.json({ status: "ok", message: "Server is running fine!", uptimeSeconds: Math.round(process.uptime()) });
 });
 
 // Global Error Handler
