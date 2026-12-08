@@ -8,4 +8,4 @@ chmod -R 755 /home/ec2-user/node-cicd-app
 ~/.npm-global/bin/pm2 stop all
 
 # Start the application with PM2
-~/.npm-global/bin/pm2 start app.js
+~/.npm-global/bin/pm2 start dist/app.js --name app

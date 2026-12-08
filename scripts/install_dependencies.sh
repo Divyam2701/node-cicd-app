@@ -1,2 +1,6 @@
 #!/bin/bash
-echo "Skipping dependency installation since node_modules is included in the artifact."
+set -euo pipefail
+cd /home/ec2-user/node-cicd-app
+npm ci
+npm run build
+npm prune --omit=dev
