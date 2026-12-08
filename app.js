@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors"); // Enable CORS support
+const notFound = require("./middleware/notFound");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -17,10 +18,19 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok", message: "Server is running fine!" });
 });
 
+// 404 Handler (must come after all routes)
+app.use(notFound);
+
 // Global Error Handler
 app.use((err, req, res, next) => {
-  console.error("Error:", err.stack);
-  res.status(500).json({ error: "Internal Server Error" });
+  // Malformed JSON bodies and other client errors carry their own status.
+  const status = err.status || err.statusCode || 500;
+  if (status >= 500) {
+    console.error("Error:", err.stack);
+  }
+  res.status(status).json({
+    error: status >= 500 ? "Internal Server Error" : err.message,
+  });
 });
 
 // Start Server
