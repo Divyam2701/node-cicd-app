@@ -1,4 +1,5 @@
 const express = require("express");
+const versionRouter = require("./routes/version");
 const cors = require("cors"); // Enable CORS support
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,6 +17,9 @@ app.get("/", (req, res) => {
 app.get("/health", (req, res) => {
   res.json({ status: "ok", message: "Server is running fine!" });
 });
+
+// Version Route
+app.use("/version", versionRouter);
 
 // Global Error Handler
 app.use((err, req, res, next) => {
