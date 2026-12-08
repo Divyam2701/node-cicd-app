@@ -1,23 +1,25 @@
 version: 0.0
 os: linux
+
 files:
-  - source: /
-    destination: /home/ec2-user/node-cicd-app  # Change this path as per your setup
+    -   source: /
+        destination: /home/ec2-user/node-cicd-svc
+
 permissions:
-  - object: /home/ec2-user/node-cicd-app
-    owner: ec2-user
-    group: ec2-user
-    
+    -   object: /home/ec2-user/node-cicd-svc
+        owner: ec2-user
+        group: ec2-user
+
 hooks:
-  ApplicationStop:
-    - location: scripts/stop_app.sh
-      timeout: 300
-      runas: ec2-user
-  BeforeInstall:
-    - location: scripts/install_dependencies.sh
-      timeout: 300
-      runas: ec2-user
-  ApplicationStart:
-    - location: scripts/start_app.sh
-      timeout: 300
-      runas: ec2-user
+    ApplicationStop:
+        -   location: scripts/app-stop.sh
+            timeout: 300
+            runas: ec2-user
+    BeforeInstall:
+        -   location: scripts/deps-install.sh
+            timeout: 300
+            runas: ec2-user
+    ApplicationStart:
+        -   location: scripts/app-start.sh
+            timeout: 300
+            runas: ec2-user
