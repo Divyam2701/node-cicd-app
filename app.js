@@ -1,9 +1,11 @@
 const express = require("express");
 const cors = require("cors"); // Enable CORS support
+const requestLogger = require("./middleware/logger");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
+app.use(requestLogger()); // Log method, path, status and duration
 app.use(cors()); // Allow cross-origin requests
 app.use(express.json()); // Support JSON payloads
 
